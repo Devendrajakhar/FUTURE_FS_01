@@ -1,0 +1,179 @@
+/* ------------------------------
+   FLASH MESSAGE (TOAST NOTIFICATION)
+-----------------------------------*/
+.flash {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    z-index: 9999;
+    opacity: 0.95;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+
+    /* Animations */
+    animation: slideIn 0.6s ease-out, fadeOut 1s ease-in 3s forwards;
+}
+
+/* SUCCESS */
+.flash-success {
+    background-color: #28a745 !important;
+}
+
+/* ERROR */
+.flash-error {
+    background-color: #dc3545 !important;
+}
+
+/* Slide from Right */
+@keyframes slideIn {
+    0% {
+        transform: translateX(120%);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Fade Out */
+@keyframes fadeOut {
+    0% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(120%);
+    }
+}
+
+/* ------------------------------
+   PROJECT CARD ANIMATION
+-----------------------------------*/
+.animate-card {
+    animation: pop 0.5s ease;
+}
+.animate-card:hover{
+    transform: scale(1.08);
+    transition: 0.5s ease;
+}
+@keyframes pop {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Animated Background */
+.animated-bg {
+    background: linear-gradient(-45deg, #3782f3d2, #66a45693, #2d2340, #e0209a);
+    background-size: 400% 400%;
+    animation: gradientAnimation 8s ease infinite;
+}
+
+@keyframes gradientAnimation {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.social-btn {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(5px);
+}
+
+.social-btn img {
+    width: 28px;
+    filter: brightness(0) invert(1);
+    /* makes icons white if PNG is dark */
+    transition: 0.3s ease;
+}
+
+/* Hover Animation */
+.social-btn:hover {
+    transform: scale(1.15);
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.social-btn:hover img {
+    transform: rotate(10deg);
+}
+
+button:hover {
+    transform: scale(1.05);
+    transform: rotate(10deg);
+
+}
+a:hover {
+    transform: scale(1.2);
+    transition: 0.3s ease;
+}
+
+/* body ka background*/
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(120deg, #ed8e8e, #8794f5, #414854);
+    background-size: 300% 300%;
+    animation: gradientMove 8s ease infinite;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* card body */
+.animated-card-bg {
+    background: linear-gradient(120deg, #f79b9b, #ed9562, #48fc4ea1);
+    background-size: 300% 300%;
+    animation: moveBg 8s ease-in-out infinite;
+}
+
+@keyframes moveBg {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Footer Styling */
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 0;
+    text-align: center;
+    color: white;    
+    background: linear-gradient(-45deg, #ed500dd2, #16cfd593, #2d2340, #d8078c);
+
+    font-weight: 500;
+    z-index: 999;
+}

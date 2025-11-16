@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('./partials/header') %>
+        <title>Update Project</title>
+        <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+    <%- include('./partials/navbar') %>
+
+        <div class="container mt-4 text-center animated-bg text-white p-5 rounded" style="box-shadow: 0 4px 8px rgba(0,0,0,0.2), 
+               0 6px 20px rgba(0,0,0,0.19); height: 100%;">
+            <h2 class="text-center mb-4">Update Project</h2>
+            <form action="/project/update/<%= project._id %>" method="POST" enctype="multipart/form-data">
+
+                <div class="mb-3">
+                    <label class="form-label">Project Name</label>
+                    <input type="text" class="form-control" name="projectname" value="<%= project.projectname %>"
+                        required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Skill</label>
+                    <input type="text" class="form-control" name="skill" value="<%= project.skill %>" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Current Image</label><br>
+                    <img src="<%= project.projectimage %>" width="200" class="img-thumbnail mb-3">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Upload New Image (Optional)</label>
+                    <input type="file" class="form-control" name="projectimage">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">GitHub Link</label>
+                    <input type="text" class="form-control" name="githublink" value="<%= project.githublink %>"
+                        required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Project Live Link</label>
+                    <input type="text" class="form-control" name="projectlink" value="<%= project.projectlink %>"
+                        required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+                    <textarea name="description" class="form-control" rows="4"
+                        required><%= project.description %></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-success">Update Project</button>
+                <a href="/project" class="btn btn-secondary">Cancel</a>
+            </form>
+        </div>
+        <%- include('./partials/footer') %>
+
+            <%- include('./partials/script') %>
+
+</body>
+
+</html>

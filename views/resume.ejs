@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('./partials/header') %>
+        <title>Resume</title>
+        <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+    <%- include('./partials/navbar') %>
+
+        <div class="container mt-4 text-center animated-bg text-white p-5 rounded" style="box-shadow: 0 4px 8px rgba(0,0,0,0.2), 
+               0 6px 20px rgba(0,0,0,0.19); height: 100%;">
+            <h1 class="mt-4 mb-4">My Resume</h1>
+            <div style="display: flex; justify-content: center; padding: 20px;">
+                <iframe src="/images/Resume-Devendra Jakhar.pdf"
+                    style="width: 70%; height: 100vh; border: none; border-radius: 10px;">
+                </iframe>
+            </div>
+
+
+
+        </div>
+        <%- include('./partials/footer') %>
+
+        <%- include('./partials/script') %>
+</body>
+
+</html>

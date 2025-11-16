@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('./partials/header') %>
+        <title>Contact</title>
+        <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+    <%- include('./partials/navbar') %>
+
+
+
+        <div class="container mt-4 text-center animated-bg text-white p-5 rounded" style="box-shadow: 0 4px 8px rgba(0,0,0,0.2), 
+                    0 6px 20px rgba(0,0,0,0.19); height: 100%;">
+            <!-- SUCCESS MESSAGE -->
+            <% if (success && success.length> 0) { %>
+                <div id="flash-msg" class="flash flash-success">
+                    <%= success %>
+                </div>
+                <% } %>
+
+                    <!-- ERROR MESSAGE -->
+                    <% if (error && error.length> 0) { %>
+                        <div id="flash-msg" class="flash flash-error">
+                            <%= error %>
+                        </div>
+                        <% } %>
+                            <h1 class="text-center mt-4">Get In Touch</h1>
+                            <form action="/contact-form" method="post">
+                                <div class="mb-3 col-md-6 offset-md-3">
+                                    <label for="exampleInputEmail1" class="form-label">Email address</label>
+                                    <input type="email" class="form-control" id="exampleInputEmail1"
+                                        aria-describedby="emailHelp" name="email">
+                                </div>
+                                <div class="mb-3 col-md-6 offset-md-3">
+                                    <label for="exampleInputname" class="form-label">Name</label>
+                                    <input type="name" class="form-control" id="exampleInputname" name="name">
+                                </div>
+                                <div class="mb-3 col-md-6 offset-md-3">
+                                    <label for="exampleInputname" class="form-label">Message</label>
+                                    <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"
+                                        name="message"></textarea>
+
+                                </div>
+                                <button type="submit" class="btn btn-primary">Submit</button>
+                            </form>
+
+                            <div class="social-links mt-4 d-flex justify-content-center gap-3">
+                                <a href="mailto:devendrajakhar123@gmail.com" class="social-btn">
+                                    <img src="/images/mail.png" alt="Email">
+                                </a>
+                                <a href="https://github.com/Devendrajakhar?tab=repositories" class="social-btn">
+                                    <img src="/images/github.png" alt="GitHub">
+                                </a>
+
+                                <a href="https://www.linkedin.com/in/devendra-jakhar-781314310/" class="social-btn">
+                                    <img src="/images/linkdin.png" alt="LinkedIn">
+                                </a>
+
+                                <a href="https://leetcode.com/u/Devendra_jakhar/" class="social-btn">
+                                    <img src="/images/leetcode.png" alt="LeetCode">
+                                </a>
+
+                            </div>
+                        </div>
+                        <%- include('./partials/footer') %>
+
+
+        <%- include('./partials/script') %>
+</body>
+
+</html>

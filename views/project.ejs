@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('./partials/header') %>
+        <title>Project</title>
+        <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <%- include('./partials/navbar') %>
+
+
+
+        <div class="container mt-4 text-center animated-bg text-black p-5 rounded" style="box-shadow: 0 4px 8px rgba(0,0,0,0.2), 
+               0 6px 20px rgba(0,0,0,0.19); height: 100%;">
+            <!-- SUCCESS MESSAGE -->
+            <% if (success && success.length> 0) { %>
+                <div id="flash-msg" class="flash flash-success animate">
+                    <%= success %>
+                </div>
+                <% } %>
+
+                    <!-- ERROR MESSAGE -->
+                    <% if (error && error.length> 0) { %>
+                        <div id="flash-msg" class="flash flash-error animate">
+                            <%= error %>
+                        </div>
+                        <% } %>
+                            <div class="row">
+                                <h1 class="text-center mb-4 ">My Projects</h1>
+                                <% projects.forEach(project=> { %>
+                                    <div class="col-md-4 mb-4">
+                                        <div class="card shadow-lg border-0 rounded project-card animate-card">
+
+                                            <img src="<%= project.projectimage %>" class="card-img-top"
+                                                alt="Project Image">
+
+                                            <div class="card-body p-3 rounded-3 animated-card-bg">
+
+                                                <h5 class="card-title fw-bold">
+                                                    <%= project.projectname %>
+                                                </h5>
+                                                <p class="card-text">
+                                                    <%= project.description %>
+                                                </p>
+
+                                                <p><strong>Skills:</strong>
+                                                    <%= project.skill %>
+                                                </p>
+
+                                                <div class="d-flex flex-wrap gap-2">
+                                                    <a href="<%= project.githublink %>" target="_blank"
+                                                        class="btn btn-dark btn-sm">GitHub</a>
+                                                    <a href="<%= project.projectlink %>" target="_blank"
+                                                        class="btn btn-primary btn-sm">Live Demo</a>
+                                                    <a href="/project/delete/<%= project._id %>"
+                                                        class="btn btn-danger btn-sm">Delete</a>
+                                                    <a href="/project/update/<%= project._id %>"
+                                                        class="btn btn-warning btn-sm">Update</a>
+                                                </div>
+
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <% }) %>
+
+                            </div>
+        </div>
+
+        <div class="container mt-5 text-center animated-bg bg-secondary p-4 rounded ">
+            <h2 class="mb-4">Add New Project</h2>
+            <form action="/add-project" method="post" enctype="multipart/form-data">
+
+                <div class="mb-3 col-md-6 offset-md-3">
+                    <label class="form-label">Project Name</label>
+                    <input type="text" class="form-control" name="projectname">
+                </div>
+
+                <div class="mb-3 col-md-6 offset-md-3">
+                    <label class="form-label">Skill</label>
+                    <input type="text" class="form-control" name="skill">
+                </div>
+
+                <div class="mb-3 col-md-6 offset-md-3">
+                    <label class="form-label">Home Page Image</label>
+                    <input class="form-control" type="file" name="projectimage">
+                </div>
+
+                <div class="mb-3 col-md-6 offset-md-3">
+                    <label class="form-label">GitHub Link</label>
+                    <input type="text" class="form-control" name="githublink" placeholder="https://github.com/...">
+                </div>
+
+                <div class="mb-3 col-md-6 offset-md-3">
+                    <label class="form-label">Project Live Link</label>
+                    <input type="text" class="form-control" name="projectlink" placeholder="https://yourproject.com">
+                </div>
+
+                <div class="mb-3 col-md-6 offset-md-3">
+                    <label class="form-label">Description</label>
+                    <textarea name="description" class="form-control" rows="3"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+        </div>
+        <%- include('./partials/footer') %>
+
+        <%- include('./partials/script') %>
+</body>
+
+</html>
